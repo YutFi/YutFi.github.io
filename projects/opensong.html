@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OpenSong | Ariff Lutfi</title>
+<meta name="description" content="A browser music player and discovery app for music that is legal to stream (Creative Commons and public domain), plus your own audio files.">
+<meta name="author" content="Ariff Lutfi Bin Shahrim">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OpenSong | Ariff Lutfi">
+<meta property="og:description" content="A browser music player and discovery app for music that is legal to stream (Creative Commons and public domain), plus your own audio files.">
+<meta name="theme-color" content="#080B14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Expanded:wght@600;700;800&amp;family=Archivo:wght@600;700;800&amp;family=Inter+Tight:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E1424'/%3E%3Ccircle cx='9' cy='22' r='2.6' fill='%237C7FFF'/%3E%3Ccircle cx='16' cy='15' r='2.6' fill='%237C7FFF'/%3E%3Ccircle cx='23' cy='9' r='2.6' fill='%23FF6B54'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="projects.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Primary">
+  <div class="nav-in">
+    <a class="brand" href="../">
+      <span class="brand-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <b>ARIFF&nbsp;LUTFI</b>
+    </a>
+    <div class="navlinks">
+      <a href="../">Portfolio</a>
+      <a href="./" class="on">GitHub projects</a>
+      <a href="https://github.com/YutFi" target="_blank" rel="noopener">GitHub profile</a>
+    </div>
+  </div>
+</nav>
+<main id="main">
+<section class="phero">
+  <div class="wrap">
+    <p class="crumb"><a href="../">Portfolio</a> / <a href="./">GitHub projects</a> / OpenSong</p>
+    <p class="kind">Web app (PWA) · Music</p>
+    <h1>OpenSong</h1>
+    <p class="plead">A browser music player and discovery app for music that is legal to stream (Creative Commons and public domain), plus your own audio files.</p>
+    <div class="acts">
+      <a class="btn btn-fill" href="https://github.com/YutFi/OpenSong" target="_blank" rel="noopener">Source code and README <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+    </div>
+  </div>
+</section>
+<section class="pbody"><div class="wrap pgrid">
+  <div class="pcol">
+    <h2>What it does</h2>
+    <ul class="pts">
+      <li>Sources are Jamendo, Internet Archive and Wikimedia Commons, plus files you import. Every release is labelled Full stream, Preview, External, Metadata only or Local file.</li>
+      <li>Equaliser with up to 15 bands, nine visualiser styles driven by the real audio signal, queue, crossfade, and playlists with M3U import and export.</li>
+      <li>Recommendations and listening statistics are computed on your device, and each pick shows why it was chosen.</li>
+      <li>The README lists 111 unit and component tests and 13 Playwright end-to-end tests, and the repo has CI workflows.</li>
+    </ul>
+    <div class="note"><b>Early software</b><p>The README states that none of its music sources has been tested end to end from a browser against the live service, and that YouTube support was tested only with fixtures.</p></div>
+  </div>
+  <aside class="side">
+    <h2>Built with</h2>
+    <div class="stack"><span class="tech">React</span><span class="tech">TypeScript</span><span class="tech">Vite</span><span class="tech">Web Audio API</span><span class="tech">Dexie (IndexedDB)</span><span class="tech">Zustand</span><span class="tech">Vitest</span><span class="tech">Playwright</span></div>
+    <h2>Links</h2>
+    <ul class="lk">
+      <li><a href="https://github.com/YutFi/OpenSong" target="_blank" rel="noopener">Source code and README</a></li>
+    </ul>
+  </aside>
+</div>
+</section>
+<section class="pager"><div class="wrap pager-in">
+  <a class="pg" href="arah.html"><span>Previous</span><b>Arah</b></a>
+  <a class="pg mid" href="./"><span>All projects</span><b>GitHub projects</b></a>
+  <a class="pg r" href="my-smart-tv.html"><span>Next</span><b>MY SMART TV</b></a>
+</div></section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <p>&copy; <span id="yr">2026</span> Ariff Lutfi Bin Shahrim</p>
+    <p><a href="../">Back to portfolio</a> &middot; <a href="https://github.com/YutFi" target="_blank" rel="noopener">github.com/YutFi</a></p>
+  </div>
+</footer>
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>

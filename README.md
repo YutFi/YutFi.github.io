@@ -16,6 +16,7 @@ The site is one hand-written HTML file. There is no framework, no build step and
 | **Toolkit** | Filterable skills table, with a live `SELECT * FROM toolkit WHERE ...` line that updates as you pick a category |
 | **Beyond coursework** | Committee and organising roles, with certificates and event videos |
 | **Education & certifications** | UiTM, KMNS matriculation, and certificates (Simplilearn, Oracle Academy, UiTM workshop) |
+| **GitHub projects** | A button in the Selected work section and a GitHub link in the menu open `projects/`, a hub of 9 software projects. Each project has its own page (`projects/<name>.html`) with what it does, what it is built with, its status and links. |
 | **Contact** | Email (tap to copy), LinkedIn, GitHub, resume download |
 
 ### Projects featured
