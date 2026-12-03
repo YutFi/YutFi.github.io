@@ -1,23 +1,44 @@
+
+<div align="center">
+
+<img src="assets/banner.png" alt="Ariff Lutfi, portfolio: the home page and the GitHub projects page of the site." width="100%" />
+
+<br />
+
 # Ariff Lutfi — Portfolio
 
-Personal portfolio site for **Ariff Lutfi Bin Shahrim**, a final-year Bachelor of Information Technology (Hons.) student (Big Data) at Universiti Teknologi MARA (UiTM), looking for a data analytics role starting in 2027.
+**Personal portfolio site for Ariff Lutfi Bin Shahrim**, a final-year Bachelor of Information Technology (Hons.) student (Big Data) at Universiti Teknologi MARA (UiTM), looking for a data analytics role starting in 2027.
 
-- **Live site:** https://yutfi.github.io
-- **Source page:** [`index.html`](./index.html)
+<br />
+
+[![Live site](https://img.shields.io/badge/Open-yutfi.github.io-7c83ff?style=for-the-badge&logo=googlechrome&logoColor=white)](https://yutfi.github.io)
+[![Projects](https://img.shields.io/badge/GitHub_projects-9-c6f45a?style=for-the-badge&logo=github&logoColor=0b0d1a)](https://yutfi.github.io/projects/)
+[![No build](https://img.shields.io/badge/No_build_step-ff6b6b?style=for-the-badge)](#how-it-works)
+
+![HTML5](https://img.shields.io/badge/HTML5-e34f26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572b6?style=flat-square&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/Vanilla_JS-f7df1e?style=flat-square&logo=javascript&logoColor=black)
+![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222?style=flat-square&logo=github&logoColor=white)
+
+[What's on the site](#whats-on-the-site) · [How it works](#how-it-works) · [Run locally](#run-locally) · [Editing](#editing-the-content) · [Structure](#repository-layout) · [Accessibility](#accessibility-and-responsiveness)
+
+</div>
+
+<br />
 
 The site is one hand-written HTML file. There is no framework, no build step and no package install.
 
 ## What's on the site
 
-| Section | Contents |
-|---|---|
-| **Hero** | Name, one-line pitch, current status, links to resume and transcript |
-| **Selected work** | Collins Aerospace Malaysia internship tools, the HiveWatch final-year project, the Government Expenditure (INFRA) dashboard, and CareTrack (Bronze Medal, iRISE 2025) |
-| **Toolkit** | Filterable skills table, with a live `SELECT * FROM toolkit WHERE ...` line that updates as you pick a category |
-| **Beyond coursework** | Committee and organising roles, with certificates and event videos |
-| **Education & certifications** | UiTM, KMNS matriculation, and certificates (Simplilearn, Oracle Academy, UiTM workshop) |
-| **GitHub projects** | A button in the Selected work section and a GitHub link in the menu open `projects/`, a hub of 9 software projects. Each project has its own page (`projects/<name>.html`) with what it does, what it is built with, its status and links. |
-| **Contact** | Email (tap to copy), LinkedIn, GitHub, resume download |
+| | |
+| --- | --- |
+| 🏠 **Hero** | Name, one-line pitch, current status, links to resume and transcript. |
+| 📊 **Selected work** | Collins Aerospace Malaysia internship tools, the HiveWatch final-year project, the Government Expenditure (INFRA) dashboard, and CareTrack (Bronze Medal, iRISE 2025). |
+| 🧰 **Toolkit** | A filterable skills table, with a live `SELECT * FROM toolkit WHERE ...` line that updates as you pick a category. |
+| 🤝 **Beyond coursework** | Committee and organising roles, with certificates and event videos. |
+| 🎓 **Education and certifications** | UiTM, KMNS matriculation, and certificates (Simplilearn, Oracle Academy, UiTM workshop). |
+| 💻 **GitHub projects** | A button in the Selected work section and a GitHub link in the menu open `projects/`, a hub of 9 software projects. Each project has its own page (`projects/<name>.html`) with what it does, what it is built with, its status and links. |
+| ✉️ **Contact** | Email (tap to copy), LinkedIn, GitHub, resume download. |
 
 ### Projects featured
 
@@ -25,6 +46,20 @@ The site is one hand-written HTML file. There is no framework, no build step and
 - **HiveWatch** — a Power BI dashboard on stingless-bee (Kelulut) colony health for the UiTM Dungun apiary, built from 22,000+ IoT sensor records plus rainfall and harvest data.
 - **Government Expenditure Analytics (INFRA)** — a three-page Power BI dashboard on Development and Operating expenditure datasets.
 - **CareTrack** — a hospital queuing system concept; I was the UI/UX designer on the team.
+
+## How it works
+
+```mermaid
+flowchart LR
+  A["index.html<br/>markup, styles, scripts"] --> B["Hero canvas<br/>points resolve into a trend line"]
+  A --> C["IntersectionObserver<br/>reveals, scroll-spy, count-up"]
+  A --> D["projects/*.html<br/>one page per GitHub project"]
+  A -. "images and videos" .-> E["Google Drive<br/>thumbnails and previews"]
+```
+
+1. The whole portfolio is one HTML file with its CSS and JavaScript inline. Each section has an `id`: `#work`, `#skills`, `#experience`, `#education`, `#contact`.
+2. The `projects/` hub and the pages under it share `projects/projects.css`.
+3. GitHub Pages publishes the `main` branch root, so there is nothing to build.
 
 ## Tech
 
@@ -71,9 +106,14 @@ Everything lives in [`index.html`](./index.html). Each section has an `id`: `#wo
 
 ## Repository layout
 
-```
+```text
 .
-├── index.html   # the entire site: markup, styles and scripts
+├── index.html        # the portfolio: markup, styles and scripts
+├── projects/         # the GitHub projects hub and one page per project
+│   ├── index.html
+│   ├── projects.css
+│   └── <name>.html
+├── assets/           # README banner
 └── README.md
 ```
 
@@ -81,6 +121,14 @@ Everything lives in [`index.html`](./index.html). Each section has an `id`: `#wo
 
 Use the contact section on the live site: https://yutfi.github.io/#contact
 
-## Copyright
+<div align="center">
 
-© 2026 Ariff Lutfi Bin Shahrim. All rights reserved. The text, photos and project material on the site are personal content and are not licensed for reuse.
+<br />
+
+<sub>The banner shows the site's own home page and GitHub projects page.</sub>
+
+<br />
+
+<sub>© 2026 Ariff Lutfi Bin Shahrim. All rights reserved. The text, photos and project material on the site are personal content and are not licensed for reuse.</sub>
+
+</div>
