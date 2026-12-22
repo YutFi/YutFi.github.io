@@ -37,12 +37,12 @@ The site is one hand-written HTML file. There is no framework, no build step and
 | 🧰 **Toolkit** | A filterable skills table, with a live `SELECT * FROM toolkit WHERE ...` line that updates as you pick a category. |
 | 🤝 **Beyond coursework** | Committee and organising roles, with certificates and event videos. |
 | 🎓 **Education and certifications** | UiTM, KMNS matriculation, and certificates (Simplilearn, Oracle Academy, UiTM workshop). |
-| 💻 **GitHub projects** | A button in the Selected work section and a GitHub link in the menu open `projects/`, a hub of 9 software projects. Each project has its own page (`projects/<name>.html`) with what it does, what it is built with, its status and links. |
+| 💻 **GitHub projects** | A section on the home page shows all 9 software projects as banner tiles with a platform filter (Web, Android, Windows, Games). A hub at `projects/` and one page per project (`projects/<name>.html`) add real screenshots, what it does, what it is built with, its status and links. |
 | ✉️ **Contact** | Email (tap to copy), LinkedIn, GitHub, resume download. |
 
 ### Projects featured
 
-- **Collins Aerospace Malaysia** — Power BI dashboards and Excel VBA tools built during industrial training in Operations Automation & Analytics (Sep–Dec 2026). These are internal tools, so no screenshots or data are shown.
+- **Collins Aerospace Malaysia** — eight Power BI dashboards and Excel VBA tools built during industrial training in Operations Automation & Analytics (Sep–Dec 2026): Spare Parts Analytics, Skill Matrix, Shipment Report Generator, Master Data Generator, Operations Cell Board Macros, A380 Kit Tracker, Short Shipment Tracker and the Valve & ACM shopfloor layout. Each shows its status and a before and now line, and a flow diagram shows how the tools connect. Status and dates follow the [YutfiWorkspace](https://yutfi.github.io/YutfiWorkspace/) project log. These are internal tools, so no screenshots or data are shown.
 - **HiveWatch** — a Power BI dashboard on stingless-bee (Kelulut) colony health for the UiTM Dungun apiary, built from 22,000+ IoT sensor records plus rainfall and harvest data.
 - **Government Expenditure Analytics (INFRA)** — a three-page Power BI dashboard on Development and Operating expenditure datasets.
 - **CareTrack** — a hospital queuing system concept; I was the UI/UX designer on the team.
@@ -112,8 +112,10 @@ Everything lives in [`index.html`](./index.html). Each section has an `id`: `#wo
 ├── projects/         # the GitHub projects hub and one page per project
 │   ├── index.html
 │   ├── projects.css
+│   ├── projects.js   # reveals, tilt, filter, lightbox
 │   └── <name>.html
 ├── assets/           # README banner
+│   └── projects/     # project banners and screenshots (webp)
 └── README.md
 ```
 

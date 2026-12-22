@@ -284,10 +284,10 @@ h1,h2,h3{font-family:"Archivo Expanded","Archivo","Inter Tight",sans-serif;font-
 .query .car{display:inline-block;width:8px;height:1em;background:var(--coral);vertical-align:-.16em;margin-left:3px;animation:blink 1.1s steps(1) infinite}
 @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
 .filters{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-bottom:22px}
-.fbtn{font-family:"JetBrains Mono",monospace;font-size:var(--fs-mono);letter-spacing:.13em;text-transform:uppercase;cursor:pointer;
+.fbtn,.ghbtn{font-family:"JetBrains Mono",monospace;font-size:var(--fs-mono);letter-spacing:.13em;text-transform:uppercase;cursor:pointer;
   padding:11px 16px;border-radius:9px;border:1px solid var(--edge);background:transparent;color:var(--haze);transition:.24s var(--e)}
-.fbtn:hover{color:#fff;border-color:var(--peri-soft);transform:translateY(-2px)}
-.fbtn[aria-pressed="true"]{background:var(--peri);border-color:var(--peri);color:#080B14;font-weight:700}
+.fbtn:hover,.ghbtn:hover{color:#fff;border-color:var(--peri-soft);transform:translateY(-2px)}
+.fbtn[aria-pressed="true"],.ghbtn[aria-pressed="true"]{background:var(--peri);border-color:var(--peri);color:#080B14;font-weight:700}
 .rowcount{font-family:"JetBrains Mono",monospace;font-size:var(--fs-mono);color:var(--haze-dim);margin-left:auto;letter-spacing:.1em}
 .grid{border:1px solid var(--edge);border-radius:15px;overflow:hidden;background:var(--panel)}
 .grid-hd,.grid-row{display:grid;grid-template-columns:44px 1.05fr 148px 1.55fr;align-items:center;gap:16px;padding:15px 20px}
@@ -403,6 +403,99 @@ footer{background:var(--void);padding:44px 0 calc(48px + var(--safe-b));border-t
 .stg.in{opacity:1;animation:stgIn .85s var(--e-out) backwards;animation-delay:var(--d,0ms)}
 @keyframes stgIn{from{opacity:0;transform:translateY(24px)}}
 
+/* ══════════ collins: stats, before/now, flows ══════════ */
+.cstats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:30px;border:1px solid var(--edge-lt);border-radius:16px;overflow:hidden;background:var(--wash)}
+.cs{position:relative;padding:20px 22px 22px;border-right:1px solid var(--edge-lt)}
+.cs:last-child{border-right:0}
+.cs .cnt{display:block;font-family:"Archivo Expanded","Archivo",sans-serif;font-weight:800;font-size:clamp(1.9rem,1.2rem + 2vw,2.7rem);letter-spacing:-.04em;line-height:1;color:var(--ink)}
+.cs small{display:block;margin-top:9px;font-family:"JetBrains Mono",monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);line-height:1.5}
+.cs::after{content:"";position:absolute;left:22px;bottom:0;height:3px;width:38px;border-radius:3px 3px 0 0;background:linear-gradient(90deg,var(--peri),var(--coral));transform:scaleX(0);transform-origin:left;transition:transform .9s var(--e-out) .45s}
+.cs.in::after{transform:scaleX(1)}
+.proj .when-s{margin:0 0 12px;font-family:"JetBrains Mono",monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:#7A86A8}
+.proj .bn{margin:0 0 7px;font-size:.88rem;line-height:1.55;color:var(--ink-soft)}
+.proj .bn b{display:inline-block;min-width:50px;margin-right:8px;font-family:"JetBrains Mono",monospace;font-size:.58rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#C0412C}
+.proj .bn.nw b{color:#1C8A5E}
+.proj::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(124,127,255,.14),transparent 62%)}
+.proj:hover::after{opacity:1}
+.flow-h{display:flex;align-items:center;gap:16px;margin:46px 0 18px;font-family:"JetBrains Mono",monospace;font-size:var(--fs-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+.flow-h i{flex:1;height:1px;background:var(--edge-lt)}
+.flows{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.flow:last-child:nth-child(odd){grid-column:1 / -1}
+.flow{padding:16px 18px 18px;border-radius:14px;background:var(--wash);border:1px solid var(--edge-lt);transition:background .3s,border-color .3s,box-shadow .3s}
+.flow:hover{background:#fff;border-color:rgba(124,127,255,.5);box-shadow:0 20px 38px -28px rgba(14,20,36,.45)}
+.fl-t{margin:0 0 12px;font-family:"JetBrains Mono",monospace;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:#4E51D2}
+.fl-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 0}
+.fl-n{font-size:.8rem;line-height:1.25;padding:7px 11px;border-radius:8px;border:1px dashed rgba(14,20,36,.24);background:#fff;color:var(--ink-soft)}
+.fl-n.is-tool{border:1px solid rgba(124,127,255,.55);background:rgba(124,127,255,.12);color:#3A3DBF;font-weight:600}
+.fl-ar{position:relative;flex:0 0 auto;width:30px;height:2px;margin:0 3px;border-radius:2px;background:rgba(124,127,255,.28);overflow:hidden}
+.fl-ar i{position:absolute;top:0;left:0;width:12px;height:100%;background:linear-gradient(90deg,transparent,var(--peri),var(--coral));animation:flowDot 1.8s linear infinite}
+.flow:nth-child(even) .fl-ar i{animation-delay:-.7s}
+@keyframes flowDot{from{transform:translateX(-14px)}to{transform:translateX(32px)}}
+
+/* ══════════ github showcase ══════════ */
+#github{overflow:hidden}
+.gh-glow{position:absolute;width:780px;height:780px;right:-260px;top:-240px;border-radius:50%;background:radial-gradient(circle,rgba(124,127,255,.2),transparent 65%);pointer-events:none;animation:glow 16s ease-in-out infinite alternate}
+.gh-lead{max-width:60ch;margin:-14px 0 30px;color:var(--haze);font-size:1.09rem}
+.gh-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+.gh-filters{display:flex;flex-wrap:wrap;gap:9px}
+.gh-count{margin:0;font-family:"JetBrains Mono",monospace;font-size:var(--fs-mono);letter-spacing:.1em;color:var(--haze-dim)}
+.gh-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;perspective:1100px}
+.gh[hidden]{display:none}
+.gh{position:relative;display:flex;flex-direction:column;text-decoration:none;border-radius:18px;overflow:hidden;background:var(--panel);border:1px solid var(--edge);
+  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;
+  transition:transform .35s var(--e),border-color .3s,box-shadow .35s}
+.gh::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(124,127,255,.2),transparent 60%)}
+.gh:hover{border-color:rgba(124,127,255,.55);box-shadow:0 34px 60px -36px rgba(124,127,255,.75)}
+.gh:hover::after{opacity:1}
+.gh-img{position:relative;overflow:hidden;aspect-ratio:1400 / 569;background:var(--deep)}
+.gh-img img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--e-out)}
+.gh:hover .gh-img img{transform:scale(1.07)}
+.gh-img::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 55%,rgba(21,29,49,.85))}
+.gh-sheen{position:absolute;inset:0;z-index:1;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.2) 50%,transparent 65%);transform:translateX(-130%)}
+.gh:hover .gh-sheen{animation:shine 1s var(--e) forwards}
+.gh-no{position:absolute;right:12px;bottom:10px;z-index:2;font-family:"JetBrains Mono",monospace;font-size:.68rem;letter-spacing:.18em;color:#fff;padding:5px 9px;border-radius:7px;background:rgba(8,11,20,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.gh-b{display:flex;flex-direction:column;flex:1;padding:18px 22px 22px}
+.gh-top{display:flex;justify-content:space-between;align-items:center;gap:8px 10px;flex-wrap:wrap;margin-bottom:10px}
+.gh .via{margin:0;font-family:"JetBrains Mono",monospace;font-size:.68rem;letter-spacing:.06em;color:var(--peri-soft)}
+.gst{font-family:"JetBrains Mono",monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid var(--edge);color:var(--haze)}
+.gh h3{font-size:1.35rem;color:#fff;margin-bottom:8px}
+.gh .d{margin:0 0 16px;font-size:.92rem;line-height:1.55;color:#C9D2E6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.gh-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.gh-tech{display:flex;flex-wrap:wrap;gap:6px}
+.gh-tech span{font-family:"JetBrains Mono",monospace;font-size:.64rem;letter-spacing:.04em;padding:5px 8px;border-radius:6px;background:rgba(124,127,255,.12);color:#DDE3F5}
+.gh-go{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font-family:"JetBrains Mono",monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--peri-soft)}
+.gh-go svg{width:12px;height:12px;transition:transform .3s var(--e)}
+.gh:hover .gh-go svg{transform:translate(3px,-3px)}
+.gh-note{margin:26px 0 0;max-width:62ch;font-size:.86rem;color:var(--haze-dim);border-left:2px solid var(--peri);padding-left:16px}
+
+/* ══════════ extra motion ══════════ */
+.rv.in .tech{animation:chipIn .55s var(--e-out) backwards;animation-delay:calc(var(--i,0) * 40ms + .2s)}
+@keyframes chipIn{from{opacity:0;transform:translateY(10px) scale(.94)}}
+.btn .rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.38);transform:scale(0);animation:rip .65s ease-out forwards;pointer-events:none}
+.btn-wire .rip{background:rgba(124,127,255,.35)}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+@media (max-width:960px){
+  .gh-grid{grid-template-columns:repeat(2,1fr)}
+  .cstats{grid-template-columns:repeat(2,1fr)}
+  .cs:nth-child(2){border-right:0}
+  .cs:nth-child(-n+2){border-bottom:1px solid var(--edge-lt)}
+  .flows{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .gh-grid{grid-template-columns:1fr}
+  .gh-lead{margin-top:-10px}
+  .gh-count{width:100%}
+}
+@media (hover:none){.gh{transform:none !important}}
+@media (prefers-reduced-motion:reduce){
+  .fl-ar i,.gh-glow{animation:none}
+  .rv.in .tech{animation:none}
+  .gh{transform:none !important}
+  .gh:hover .gh-img img,.gh:hover .gh-sheen{transform:none;animation:none}
+  .btn .rip{display:none}
+  .cs::after{transform:scaleX(1);transition:none}
+}
+
 /* ══════════ responsive ══════════ */
 @media (max-width:960px){
   .hero{min-height:auto;padding:112px 0 0}
@@ -509,7 +602,7 @@ footer{background:var(--void);padding:44px 0 calc(48px + var(--safe-b));border-t
     </a>
     <div class="navlinks" id="navlinks">
       <a href="#work">Work</a>
-      <a href="projects/">GitHub</a>
+      <a href="#github">GitHub</a>
       <a href="#skills">Skills</a>
       <a href="#experience">Experience</a>
       <a href="#education">Education</a>
@@ -607,39 +700,88 @@ footer{background:var(--void);padding:44px 0 calc(48px + var(--safe-b));border-t
       <div class="card-in">
         <div class="pills"><span class="pill pill-live"><span class="live" aria-hidden="true"></span>Current</span><span class="pill">Industrial training · Sep – Dec 2026</span><span class="pill">Operations Automation &amp; Analytics</span></div>
         <h3>Collins Aerospace Malaysia</h3>
-        <p class="lede">Industrial training in the Operations Automation &amp; Analytics team. I build Power BI dashboards and Excel VBA tools that replace manual tracking and reporting.</p>
+        <p class="lede">Industrial training in the Operations Automation &amp; Analytics team. Most of it starts the same way: a manual spreadsheet routine that eats time every day. I turn each one into a Power BI dashboard, an Excel VBA tool or a live board that does the work in a click.</p>
 
+                <div class="cstats" data-stagger>
+          <div class="cs stg"><span class="cnt" data-to="8" data-dec="0">0</span><small>Projects</small></div>
+          <div class="cs stg"><span class="cnt" data-to="5" data-dec="0">0</span><small>Completed</small></div>
+          <div class="cs stg"><span class="cnt" data-to="3" data-dec="0">0</span><small>Process areas · HEX, ACM, Valve</small></div>
+          <div class="cs stg"><span class="cnt" data-to="3" data-dec="0">0</span><small>Live shopfloor TV boards</small></div>
+        </div>
         <div class="proj-grid" data-stagger>
           <div class="proj stg" data-tilt>
-            <div class="top"><span class="no">01</span><span class="status">Presented · iterating</span></div>
+            <div class="top"><span class="no">01</span><span class="status ">Ongoing</span></div>
             <h4>Spare Parts Analytics</h4>
-            <p class="via">Power BI · Power Query · DAX</p>
-            <p class="d">Built the Power Query data pipeline, a star-schema model and DAX measures for shortage tracking. Set up scheduled refresh, presented it to supervisors, and revised it over several rounds of feedback.</p>
+            <p class="via">Power BI · Power Query · DAX · Excel VBA</p>
+            <p class="when-s">Started 7 Sep 2026</p>
+            <p class="bn"><b>Before</b>Spare-part shortages were tracked in a slow, multi-team Excel process.</p>
+            <p class="bn nw"><b>Now</b>One daily-refreshed dashboard shows procurement what is missing and what to buy. Live view plus historical snapshots, shortage rules refined with the senior material planner, order tracking and drill-through by LRU.</p>
           </div>
           <div class="proj stg" data-tilt>
-            <div class="top"><span class="no">02</span><span class="status">Built</span></div>
+            <div class="top"><span class="no">02</span><span class="status s-live">Completed</span></div>
             <h4>Skill Matrix</h4>
             <p class="via">Excel VBA · Power BI · Deneb</p>
-            <p class="d">An Excel macro workbook for recording technician skill scores across three manufacturing processes, plus a Power BI dashboard with maturity measures, skill rankings and per-employee radar charts.</p>
+            <p class="when-s">Started 24 Sep 2026</p>
+            <p class="bn"><b>Before</b>Skill scores lived on printed forms, hard to compare across processes.</p>
+            <p class="bn nw"><b>Now</b>An Excel input form with VBA buttons feeds a Power BI report on process maturity, the skills with the fewest competent people, and who needs supervision. Radar charts per team and per person across the HEX, ACM and Valve areas.</p>
           </div>
           <div class="proj stg" data-tilt>
-            <div class="top"><span class="no">03</span><span class="status">Built</span></div>
-            <h4>Centralized Operations Board</h4>
-            <p class="via">Excel VBA · HTML / JS</p>
-            <p class="d">An Excel macro that publishes live KPI dashboards, slides and skill-matrix radars to browser pages for TV screens, with a run log and error handling.</p>
+            <div class="top"><span class="no">03</span><span class="status ">Completed · open for issue</span></div>
+            <h4>Shipment Report Generator</h4>
+            <p class="via">Excel VBA · SAP exports</p>
+            <p class="when-s">Started 12 Oct 2026</p>
+            <p class="bn"><b>Before</b>Three SAP exports were opened and cross-checked by hand every day.</p>
+            <p class="bn nw"><b>Now</b>One click builds the daily shipment working file from the latest billing, delivery and previous-day report, carrying yesterday’s ETA forward. It detects each file type from its name and ticks the newest.</p>
           </div>
           <div class="proj stg" data-tilt>
-            <div class="top"><span class="no">04</span><span class="status s-test">In testing</span></div>
-            <h4>Master Data Daily Generator</h4>
+            <div class="top"><span class="no">04</span><span class="status ">Completed · open for issue</span></div>
+            <h4>Master Data Generator</h4>
             <p class="via">Excel VBA</p>
-            <p class="d">An Excel VBA macro that builds a daily master-data workbook from nine source files. Currently in testing.</p>
+            <p class="when-s">Started 13 Oct 2026</p>
+            <p class="bn"><b>Before</b>Up to nine daily source files had to be combined by hand.</p>
+            <p class="bn nw"><b>Now</b>Merges the daily source workbooks into one dated Master Data file in three steps: add folder, generate, download. Built for planners who do not use macros, and tuned to stay fast on a network share.</p>
           </div>
-          <div class="proj stg is-wide" data-tilt>
-            <div class="top"><span class="no">05</span><span class="status s-live">First live run done</span></div>
-            <h4>Shipment Report Macro</h4>
-            <p class="via">Excel VBA · SAP exports · order tracking</p>
-            <p class="d">An Excel VBA macro that consolidates daily SAP exports into one working file. Completed a first live run, wrote the user guide, and am fixing the open issues.</p>
+          <div class="proj stg" data-tilt>
+            <div class="top"><span class="no">05</span><span class="status s-live">Completed</span></div>
+            <h4>Operations Cell Board Macros</h4>
+            <p class="via">Excel VBA · HTML · PowerPoint</p>
+            <p class="when-s">Started 20 Oct 2026</p>
+            <p class="bn"><b>Before</b>Shopfloor boards needed manual updates to show current numbers.</p>
+            <p class="bn nw"><b>Now</b>One Excel control workbook publishes live dashboards, loop slides and a skill matrix to three shopfloor TVs, one each for HEX, ACM and Valve, with a run log to catch and trace errors.</p>
           </div>
+          <div class="proj stg" data-tilt>
+            <div class="top"><span class="no">06</span><span class="status s-live">Completed</span></div>
+            <h4>A380 Kit Tracker</h4>
+            <p class="via">Excel VBA</p>
+            <p class="when-s">Started ~5 Nov 2026</p>
+            <p class="bn"><b>Before</b>Each kit part was looked up by hand in the daily Master Data file.</p>
+            <p class="bn nw"><b>Now</b>A macro fills the right-hand kit, left-hand kit and supporting-part tables in one run from the daily Master Data workbooks, and the standard work is written down for handover.</p>
+          </div>
+          <div class="proj stg" data-tilt>
+            <div class="top"><span class="no">07</span><span class="status s-test">Still in review</span></div>
+            <h4>Short Shipment Tracker</h4>
+            <p class="via">Excel VBA · reporting</p>
+            <p class="when-s">Started 11 Nov 2026</p>
+            <p class="bn"><b>Before</b>Short shipments were hard to see, yet they blocked invoicing.</p>
+            <p class="bn nw"><b>Now</b>Paste or type the data, press one button, and it builds KPIs, aging tables and charts, then exports a one-page A4 PDF for the manager.</p>
+          </div>
+          <div class="proj stg" data-tilt>
+            <div class="top"><span class="no">08</span><span class="status s-test">Needs review</span></div>
+            <h4>Shopfloor Layout: Valve &amp; ACM</h4>
+            <p class="via">PowerPoint</p>
+            <p class="when-s">Started 12 Nov 2026</p>
+            <p class="bn"><b>Before</b>The shopfloor layout needed to be enhanced across the process areas.</p>
+            <p class="bn nw"><b>Now</b>An updated layout deck covers Valve and ACM. The HEX layout is not complete yet and the deck still needs review.</p>
+          </div>
+        </div>
+
+        <div class="flow-h"><span>How the tools connect</span><i></i></div>
+        <div class="flows" data-stagger>
+          <div class="flow stg"><p class="fl-t">Daily reporting</p><div class="fl-row"><span class="fl-n">Daily SAP exports</span><span class="fl-ar" aria-hidden="true"><i></i></span><span class="fl-n is-tool">Shipment Report Generator</span><span class="fl-ar" aria-hidden="true"><i></i></span><span class="fl-n">Daily shipment report</span></div></div>
+          <div class="flow stg"><p class="fl-t">Master data to kit tracking</p><div class="fl-row"><span class="fl-n">Daily source files</span><span class="fl-ar" aria-hidden="true"><i></i></span><span class="fl-n is-tool">Master Data Generator</span><span class="fl-ar" aria-hidden="true"><i></i></span><span class="fl-n is-tool">A380 Kit Tracker</span></div></div>
+          <div class="flow stg"><p class="fl-t">Spare-part shortages</p><div class="fl-row"><span class="fl-n">Daily SAP MRP exports</span><span class="fl-ar" aria-hidden="true"><i></i></span><span class="fl-n is-tool">Spare Parts Analytics</span><span class="fl-ar" aria-hidden="true"><i></i></span><span class="fl-n">Procurement dashboard</span></div></div>
+          <div class="flow stg"><p class="fl-t">People and shopfloor</p><div class="fl-row"><span class="fl-n">Skill scores</span><span class="fl-ar" aria-hidden="true"><i></i></span><span class="fl-n is-tool">Skill Matrix</span><span class="fl-ar" aria-hidden="true"><i></i></span><span class="fl-n is-tool">Operations Cell Board</span><span class="fl-ar" aria-hidden="true"><i></i></span><span class="fl-n">HEX, ACM and Valve TVs</span></div></div>
+          <div class="flow stg"><p class="fl-t">Shipment shortages</p><div class="fl-row"><span class="fl-n">Short-shipment data</span><span class="fl-ar" aria-hidden="true"><i></i></span><span class="fl-n is-tool">Short Shipment Tracker</span><span class="fl-ar" aria-hidden="true"><i></i></span><span class="fl-n">One-page PDF report</span></div></div>
         </div>
 
         <div class="shots shots-1">
@@ -647,9 +789,9 @@ footer{background:var(--void);padding:44px 0 calc(48px + var(--safe-b));border-t
         </div>
 
         <div class="stack">
-          <span class="tech">Power BI</span><span class="tech">DAX</span><span class="tech">Power Query</span><span class="tech">Deneb</span><span class="tech">Excel VBA</span><span class="tech">Macros</span><span class="tech">HTML / JS</span><span class="tech">Star schema</span><span class="tech">SAP exports</span>
+          <span class="tech">Power BI</span><span class="tech">DAX</span><span class="tech">Power Query</span><span class="tech">Deneb</span><span class="tech">Excel VBA</span><span class="tech">Macros</span><span class="tech">HTML / JS</span><span class="tech">PowerPoint</span><span class="tech">SAP MRP</span><span class="tech">SAP exports</span>
         </div>
-        <p class="aside">These are internal tools, so screenshots and data are not shown here. Happy to walk through the approach in an interview.</p>
+        <p class="aside">These are internal tools, so screenshots and company data are not shown here. Status and dates are as of December 2026 and match my project log, <a href="https://yutfi.github.io/YutfiWorkspace/" target="_blank" rel="noopener">YutfiWorkspace</a>. Happy to walk through the approach in an interview.</p>
       </div>
     </article>
 
@@ -728,22 +870,115 @@ footer{background:var(--void);padding:44px 0 calc(48px + var(--safe-b));border-t
         </div>
       </div>
     </article>
+  </div>
+</section>
 
-    <!-- ── GitHub projects ── -->
-    <article class="card card-lt rv" data-beam>
-      <div class="beam" aria-hidden="true"></div>
-      <div class="card-in">
-        <div class="pills"><span class="pill">Personal projects</span><span class="pill">GitHub · 9 projects</span><span class="pill">Web · Android · Windows</span></div>
-        <h3>Software projects on GitHub</h3>
-        <p class="lede">Outside coursework and training I build web, Android and Windows apps. Each project has its own page with what it does, what it is built with, and what is not finished yet.</p>
-        <div class="acts">
-          <a class="btn btn-fill" data-mag href="projects/">See the GitHub projects
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
-          <a class="btn btn-wire" data-mag href="https://github.com/YutFi" target="_blank" rel="noopener">github.com/YutFi
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
-        </div>
+<!-- ══════════════ GITHUB PROJECTS ══════════════ -->
+<section class="band band-void" id="github">
+  <div class="gh-glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="head rv"><h2 data-split>GitHub projects</h2><span class="line"></span><span class="meta">9 projects · github.com/YutFi</span></div>
+    <p class="gh-lead rv">Outside coursework and training I build software of my own: web apps, an Android app and a Windows app. Each tile opens a page with what it does, what it is built with, screenshots, and what is not finished yet.</p>
+    <div class="gh-bar rv">
+      <div class="gh-filters" role="group" aria-label="Filter projects by platform">
+        <button class="ghbtn" type="button" data-f="all" aria-pressed="true">All</button>
+        <button class="ghbtn" type="button" data-f="web" aria-pressed="false">Web</button>
+        <button class="ghbtn" type="button" data-f="android" aria-pressed="false">Android</button>
+        <button class="ghbtn" type="button" data-f="windows" aria-pressed="false">Windows</button>
+        <button class="ghbtn" type="button" data-f="games" aria-pressed="false">Games</button>
       </div>
-    </article>
+      <p class="gh-count" id="ghCount" aria-live="polite">Showing 9 of 9</p>
+    </div>
+    <div class="gh-grid" id="ghGrid" data-stagger>
+      <a class="gh stg" data-cat="web" data-tilt data-beam href="projects/equitylens.html">
+        <div class="gh-img"><img loading="lazy" src="assets/projects/equitylens.webp" width="1400" height="569" alt="EquityLens screens: stock research tools for Bursa Malaysia"><span class="gh-sheen" aria-hidden="true"></span><span class="gh-no">01</span></div>
+        <div class="gh-b">
+          <div class="gh-top"><p class="via">Web app · Finance</p><span class="gst">Version 0.3.0</span></div>
+          <h3>EquityLens</h3>
+          <p class="d">A free stock research and learning tool for Bursa Malaysia that runs fully in the browser, with no account, backend or paid data feed.</p>
+          <div class="gh-foot"><div class="gh-tech"><span>React</span><span>TypeScript</span></div><span class="gh-go">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
+        </div>
+      </a>
+      <a class="gh stg" data-cat="web" data-tilt data-beam href="projects/arah.html">
+        <div class="gh-img"><img loading="lazy" src="assets/projects/arah.webp" width="1400" height="569" alt="Arah screens: map, route and turn-by-turn directions"><span class="gh-sheen" aria-hidden="true"></span><span class="gh-no">02</span></div>
+        <div class="gh-b">
+          <div class="gh-top"><p class="via">Web app (PWA) · Navigation</p><span class="gst">Early preview</span></div>
+          <h3>Arah</h3>
+          <p class="d">A privacy-first navigation app for Malaysia that runs in the phone browser and can be installed as a PWA. No accounts and no saved trips.</p>
+          <div class="gh-foot"><div class="gh-tech"><span>TypeScript</span><span>React</span></div><span class="gh-go">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
+        </div>
+      </a>
+      <a class="gh stg" data-cat="web" data-tilt data-beam href="projects/opensong.html">
+        <div class="gh-img"><img loading="lazy" src="assets/projects/opensong.webp" width="1400" height="569" alt="OpenSong screens: player and discovery pages"><span class="gh-sheen" aria-hidden="true"></span><span class="gh-no">03</span></div>
+        <div class="gh-b">
+          <div class="gh-top"><p class="via">Web app (PWA) · Music</p><span class="gst">Early software</span></div>
+          <h3>OpenSong</h3>
+          <p class="d">A browser music player and discovery app for music that is legal to stream (Creative Commons and public domain), plus your own audio files.</p>
+          <div class="gh-foot"><div class="gh-tech"><span>React</span><span>TypeScript</span></div><span class="gh-go">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
+        </div>
+      </a>
+      <a class="gh stg" data-cat="windows" data-tilt data-beam href="projects/my-smart-tv.html">
+        <div class="gh-img"><img loading="lazy" src="assets/projects/my-smart-tv.webp" width="1400" height="569" alt="MY SMART TV screens: the TV home and remote views"><span class="gh-sheen" aria-hidden="true"></span><span class="gh-no">04</span></div>
+        <div class="gh-b">
+          <div class="gh-top"><p class="via">Windows app · Media</p><span class="gst">Unsigned installer</span></div>
+          <h3>MY SMART TV</h3>
+          <p class="d">A Windows app that turns a PC connected to a television into a smart-TV box, controlled from the sofa.</p>
+          <div class="gh-foot"><div class="gh-tech"><span>Electron</span><span>React</span></div><span class="gh-go">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
+        </div>
+      </a>
+      <a class="gh stg" data-cat="web games" data-tilt data-beam href="projects/lifeverse.html">
+        <div class="gh-img"><img loading="lazy" src="assets/projects/lifeverse.webp" width="1400" height="569" alt="LifeVerse screens: the life-simulation game"><span class="gh-sheen" aria-hidden="true"></span><span class="gh-no">05</span></div>
+        <div class="gh-b">
+          <div class="gh-top"><p class="via">Web game (PWA)</p><span class="gst">Playable</span></div>
+          <h3>LifeVerse</h3>
+          <p class="d">A complete life-simulation game in the browser: be born, study, work, marry, build or lose a fortune, and continue as your children.</p>
+          <div class="gh-foot"><div class="gh-tech"><span>React 19</span><span>TypeScript (strict)</span></div><span class="gh-go">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
+        </div>
+      </a>
+      <a class="gh stg" data-cat="android" data-tilt data-beam href="projects/disasterzone.html">
+        <div class="gh-img"><img loading="lazy" src="assets/projects/disasterzone.webp" width="1400" height="569" alt="DisasterZone screens: the web guide for the Android app"><span class="gh-sheen" aria-hidden="true"></span><span class="gh-no">06</span></div>
+        <div class="gh-b">
+          <div class="gh-top"><p class="via">Android app · Community safety</p><span class="gst">Android only</span></div>
+          <h3>DisasterZone</h3>
+          <p class="d">A community disaster-awareness app for Malaysia. People photograph and report incidents, and the app warns you when you are near a danger zone.</p>
+          <div class="gh-foot"><div class="gh-tech"><span>Java</span><span>Android</span></div><span class="gh-go">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
+        </div>
+      </a>
+      <a class="gh stg" data-cat="web games" data-tilt data-beam href="projects/minigames.html">
+        <div class="gh-img"><img loading="lazy" src="assets/projects/minigames.webp" width="1400" height="569" alt="Yutfi MiniGames screens: the two browser games"><span class="gh-sheen" aria-hidden="true"></span><span class="gh-no">07</span></div>
+        <div class="gh-b">
+          <div class="gh-top"><p class="via">Browser games</p><span class="gst">Playable</span></div>
+          <h3>Yutfi MiniGames</h3>
+          <p class="d">Two browser games with no build step: a dungeon-themed Snakes &amp; Ladders and a four-player fantasy party game.</p>
+          <div class="gh-foot"><div class="gh-tech"><span>HTML</span><span>JavaScript</span></div><span class="gh-go">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
+        </div>
+      </a>
+      <a class="gh stg" data-cat="web" data-tilt data-beam href="projects/oneshotbid.html">
+        <div class="gh-img"><img loading="lazy" src="assets/projects/oneshotbid.webp" width="1400" height="569" alt="OneShotBid screens: auctions list and mobile view"><span class="gh-sheen" aria-hidden="true"></span><span class="gh-no">08</span></div>
+        <div class="gh-b">
+          <div class="gh-top"><p class="via">Web app · Java EE</p><span class="gst">Demo has no real payments</span></div>
+          <h3>OneShotBid</h3>
+          <p class="d">An online auction platform. Sellers list items with a start price and a time window, and the highest bidder wins when time runs out.</p>
+          <div class="gh-foot"><div class="gh-tech"><span>Java EE 10</span><span>JSP</span></div><span class="gh-go">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
+        </div>
+      </a>
+      <a class="gh stg" data-cat="android web" data-tilt data-beam href="projects/ebill.html">
+        <div class="gh-img"><img loading="lazy" src="assets/projects/ebill.webp" width="1400" height="569" alt="E-Bill Estimator screens: calculator, history and dark mode"><span class="gh-sheen" aria-hidden="true"></span><span class="gh-no">09</span></div>
+        <div class="gh-b">
+          <div class="gh-top"><p class="via">Android app + web</p><span class="gst">Estimate only</span></div>
+          <h3>E-Bill Estimator</h3>
+          <p class="d">Estimates a monthly electricity bill from the kWh you used, applies a rebate, and keeps a history of past bills.</p>
+          <div class="gh-foot"><div class="gh-tech"><span>Java</span><span>Android</span></div><span class="gh-go">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
+        </div>
+      </a>
+    </div>
+    <div class="acts rv">
+      <a class="btn btn-fill" data-mag href="projects/">All GitHub projects
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+      <a class="btn btn-wire" data-mag href="https://github.com/YutFi" target="_blank" rel="noopener">github.com/YutFi
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+    </div>
+    <p class="gh-note rv">Banners show real screens from each app. Descriptions come from each repository’s README and source, including what is unfinished or untested.</p>
   </div>
 </section>
 
@@ -1306,6 +1541,52 @@ footer{background:var(--void);padding:44px 0 calc(48px + var(--safe-b));border-t
       });
     });
   }
+
+  /* ─── extra motion: chip wave, button ripple, tile spotlight, GitHub filter ─── */
+  (function(){
+    document.querySelectorAll('.stack').forEach(function(st){
+      [].forEach.call(st.querySelectorAll('.tech'), function(t, i){ t.style.setProperty('--i', i); });
+    });
+    if(!reduce){
+      document.addEventListener('pointerdown', function(ev){
+        var b = ev.target.closest ? ev.target.closest('.btn') : null;
+        if(!b) return;
+        var r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2, s = document.createElement('span');
+        s.className = 'rip'; s.style.width = s.style.height = d + 'px';
+        s.style.left = (ev.clientX - r.left - d / 2) + 'px'; s.style.top = (ev.clientY - r.top - d / 2) + 'px';
+        b.appendChild(s); setTimeout(function(){ if(s.parentNode) s.parentNode.removeChild(s); }, 700);
+      });
+    }
+    if(fine && !reduce){
+      document.querySelectorAll('[data-tilt]').forEach(function(c){
+        c.addEventListener('pointermove', function(ev){
+          var r = c.getBoundingClientRect();
+          c.style.setProperty('--mx', (ev.clientX - r.left) + 'px');
+          c.style.setProperty('--my', (ev.clientY - r.top) + 'px');
+        });
+      });
+    }
+    var gb = document.querySelectorAll('.ghbtn'),
+        tiles = [].slice.call(document.querySelectorAll('#ghGrid .gh')),
+        gc = document.getElementById('ghCount');
+    gb.forEach(function(b){
+      b.addEventListener('click', function(){
+        var f = b.getAttribute('data-f'), n = 0;
+        gb.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        tiles.forEach(function(t){
+          var ok = f === 'all' || t.getAttribute('data-cat').split(' ').indexOf(f) > -1;
+          t.hidden = !ok;
+          if(ok){
+            t.classList.add('in');
+            t.style.setProperty('--d', (n * 70) + 'ms');
+            t.style.animation = 'none'; void t.offsetWidth; t.style.animation = '';
+            n++;
+          }
+        });
+        if(gc) gc.textContent = 'Showing ' + n + ' of ' + tiles.length;
+      });
+    });
+  })();
 
   /* ─── lightbox: images + Drive video ─── */
   var lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img'),
