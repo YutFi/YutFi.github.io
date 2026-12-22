@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RakyatLens | Ariff Lutfi</title>
+<meta name="description" content="Plain answers from Malaysia's public data, for a phone or a laptop: petrol prices, grocery prices, weather and flood warnings, in English and Bahasa Melayu.">
+<meta name="author" content="Ariff Lutfi Bin Shahrim">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RakyatLens | Ariff Lutfi">
+<meta property="og:description" content="Plain answers from Malaysia's public data, for a phone or a laptop: petrol prices, grocery prices, weather and flood warnings, in English and Bahasa Melayu.">
+<meta name="theme-color" content="#080B14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Expanded:wght@600;700;800&amp;family=Archivo:wght@600;700;800&amp;family=Inter+Tight:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E1424'/%3E%3Ccircle cx='9' cy='22' r='2.6' fill='%237C7FFF'/%3E%3Ccircle cx='16' cy='15' r='2.6' fill='%237C7FFF'/%3E%3Ccircle cx='23' cy='9' r='2.6' fill='%23FF6B54'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="projects.css">
+</head>
+<body>
+<div id="prog"></div>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Primary">
+  <div class="nav-in">
+    <a class="brand" href="../">
+      <span class="brand-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <b>ARIFF&nbsp;LUTFI</b>
+    </a>
+    <div class="navlinks">
+      <a href="../">Portfolio</a>
+      <a href="./" class="on">GitHub projects</a>
+      <a href="https://github.com/YutFi" target="_blank" rel="noopener">GitHub profile</a>
+    </div>
+  </div>
+</nav>
+<main id="main">
+<section class="phero">
+  <div class="wrap">
+    <p class="crumb"><a href="../">Portfolio</a> / <a href="./">GitHub projects</a> / RakyatLens</p>
+    <p class="kind">Web app (PWA) · Malaysia public data</p>
+    <h1>RakyatLens</h1>
+    <p class="plead">Plain answers from Malaysia's public data, for a phone or a laptop: petrol prices, grocery prices, weather and flood warnings, in English and Bahasa Melayu.</p>
+    <div class="acts">
+      <a class="btn btn-fill" href="https://rakyatlens.arifflutfi003.workers.dev" target="_blank" rel="noopener">Open the app <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+      <a class="btn btn-wire" href="https://github.com/YutFi/RakyatLens" target="_blank" rel="noopener">Source code <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+    </div>
+    <figure class="hero-shot">
+      <div class="imgw"><img src="../assets/projects/rakyatlens.webp" width="1400" height="569" alt="Banner for RakyatLens: real screens from the project"></div>
+      <figcaption>Banner from the project README, made from real screens of the project.</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="pbody"><div class="wrap pgrid">
+  <div class="pcol">
+    <h2>What it does</h2>
+    <ul class="pts">
+      <li>Every number shows its source, its date and what it covers, and is marked live, latest, historical, estimate or official warning. If the data is missing, the app says so instead of guessing.</li>
+      <li>The Home screen puts the most urgent things first: official weather warnings, river levels and air quality for your state, then the petrol card with market RON95 and BUDI95 prices and a 52-week chart.</li>
+      <li>An Ask box answers questions such as how much petrol is today. The answers are written rules, not AI, in English and Bahasa Melayu.</li>
+      <li>Grocery prices from PriceCatcher, a Discover page of Malaysia's numbers, latest news with fact checks, and petrol and pay calculators.</li>
+      <li>Optional notifications for flood, thunderstorm, rain and official warnings in your state. No account is needed, and your state, language and theme stay in your browser.</li>
+      <li>It runs on free tiers: Cloudflare Workers and KV, GitHub Actions for the Python data collectors, and public data from the Government of Malaysia.</li>
+    </ul>
+        <div class="note"><b>Honest about its limits</b><p>It has been tested in a headless browser but not yet on a real phone or with a screen reader, and the Bahasa Melayu wording still needs a review by a native speaker. It does not predict prices or rank shops. It is an independent personal project, not a government service.</p></div>
+    <div class="note"><b>Credit</b><p>RakyatLens is a derivative of MyGov Dashboard (Malaysia at a Glance) by Faizal Zain, released under the MIT licence. The data collectors, the Worker and the dashboard started as that work, and the repository keeps the original history.</p></div>
+  </div>
+  <aside class="side">
+    <h2>Built with</h2>
+    <div class="stack"><span class="tech">JavaScript</span><span class="tech">HTML / CSS</span><span class="tech">Chart.js</span><span class="tech">Cloudflare Workers</span><span class="tech">Workers KV</span><span class="tech">Python</span><span class="tech">GitHub Actions</span><span class="tech">PWA</span></div>
+    <h2>Links</h2>
+    <ul class="lk">
+      <li><a href="https://rakyatlens.arifflutfi003.workers.dev" target="_blank" rel="noopener">Open the app</a></li>
+      <li><a href="https://github.com/YutFi/RakyatLens" target="_blank" rel="noopener">Source code</a></li>
+    </ul>
+  </aside>
+</div>
+</section>
+<section class="gal-s"><div class="wrap"><h2 class="sec">Snapshots</h2><div class="gal phones"><figure><div class="imgw"><img loading="lazy" src="../assets/projects/rakyatlens-home.webp" width="468" height="1013" alt="Home in light mode, with the heads-up card for an official warning."></div><figcaption>Home in light mode, with the heads-up card for an official warning.</figcaption></figure><figure><div class="imgw"><img loading="lazy" src="../assets/projects/rakyatlens-home-dark.webp" width="468" height="1013" alt="Home in dark mode."></div><figcaption>Home in dark mode.</figcaption></figure><figure><div class="imgw"><img loading="lazy" src="../assets/projects/rakyatlens-discover.webp" width="468" height="1013" alt="Discover: Malaysia's numbers in categories, each with its source."></div><figcaption>Discover: Malaysia's numbers in categories, each with its source.</figcaption></figure><figure><div class="imgw"><img loading="lazy" src="../assets/projects/rakyatlens-grocery-dark.webp" width="468" height="1013" alt="Grocery prices in dark mode."></div><figcaption>Grocery prices in dark mode.</figcaption></figure></div></div></section>
+<section class="pager"><div class="wrap pager-in">
+  <a class="pg" href="oneshotbid.html"><span>Previous</span><b>OneShotBid</b></a>
+  <a class="pg mid" href="./"><span>All projects</span><b>GitHub projects</b></a>
+  <a class="pg r" href="arah.html"><span>Next</span><b>Arah</b></a>
+</div></section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <p>&copy; <span id="yr">2026</span> Ariff Lutfi Bin Shahrim</p>
+    <p><a href="../">Back to portfolio</a> &middot; <a href="https://github.com/YutFi" target="_blank" rel="noopener">github.com/YutFi</a></p>
+  </div>
+</footer>
+<script src="projects.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aturan | Ariff Lutfi</title>
+<meta name="description" content="A private, mobile-first expense tracker for iPhone and Android, built for Malaysia. Payment notifications from bank and wallet apps are read automatically and turned into tidy spending.">
+<meta name="author" content="Ariff Lutfi Bin Shahrim">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aturan | Ariff Lutfi">
+<meta property="og:description" content="A private, mobile-first expense tracker for iPhone and Android, built for Malaysia. Payment notifications from bank and wallet apps are read automatically and turned into tidy spending.">
+<meta name="theme-color" content="#080B14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Expanded:wght@600;700;800&amp;family=Archivo:wght@600;700;800&amp;family=Inter+Tight:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E1424'/%3E%3Ccircle cx='9' cy='22' r='2.6' fill='%237C7FFF'/%3E%3Ccircle cx='16' cy='15' r='2.6' fill='%237C7FFF'/%3E%3Ccircle cx='23' cy='9' r='2.6' fill='%23FF6B54'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="projects.css">
+</head>
+<body>
+<div id="prog"></div>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Primary">
+  <div class="nav-in">
+    <a class="brand" href="../">
+      <span class="brand-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <b>ARIFF&nbsp;LUTFI</b>
+    </a>
+    <div class="navlinks">
+      <a href="../">Portfolio</a>
+      <a href="./" class="on">GitHub projects</a>
+      <a href="https://github.com/YutFi" target="_blank" rel="noopener">GitHub profile</a>
+    </div>
+  </div>
+</nav>
+<main id="main">
+<section class="phero">
+  <div class="wrap">
+    <p class="crumb"><a href="../">Portfolio</a> / <a href="./">GitHub projects</a> / Aturan</p>
+    <p class="kind">Web app (PWA) + Android app · Personal finance</p>
+    <h1>Aturan</h1>
+    <p class="plead">A private, mobile-first expense tracker for iPhone and Android, built for Malaysia. Payment notifications from bank and wallet apps are read automatically and turned into tidy spending.</p>
+    <div class="acts">
+      <a class="btn btn-fill" href="https://aturan.vercel.app" target="_blank" rel="noopener">Open the app <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+      <a class="btn btn-wire" href="https://github.com/YutFi/Aturan/releases/download/android-v1.0.0/aturan-autotrack-v1.0.0-test.apk" target="_blank" rel="noopener">Android test build (APK) <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+      <a class="btn btn-wire" href="https://github.com/YutFi/Aturan" target="_blank" rel="noopener">Source code <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+    </div>
+    <figure class="hero-shot">
+      <div class="imgw"><img src="../assets/projects/aturan.webp" width="1400" height="569" alt="Banner for Aturan: real screens from the project"></div>
+      <figcaption>Banner from the project README, made from real screens of the project.</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="pbody"><div class="wrap pgrid">
+  <div class="pcol">
+    <h2>What it does</h2>
+    <ul class="pts">
+      <li>A built-in parser in plain TypeScript, with no AI service and no paid API, reads Malaysian bank, wallet and merchant messages. It tells money you spent, money you received and your own top-ups apart, so only real spending counts.</li>
+      <li>Payments reach the app from an iPhone Shortcut or from the Aturan AutoTrack Android app, using a private key that belongs to you. A guided setup shows one step per screen.</li>
+      <li>Dashboard, analytics, budgets and recurring-bill reminders, with Malaysian categories such as Fuel and Tolls &amp; Parking. Currencies are never mixed.</li>
+      <li>Each month is saved as a PDF, a CSV and a JSON backup in your own Google Drive. Records older than 60 days leave the database only after the backup has been downloaded back and verified.</li>
+      <li>Every person has their own account and key, row level security protects every row, and expenses are never cached on the phone. It runs on free tiers, so it costs RM0.</li>
+    </ul>
+        <div class="note"><b>Tested so far, and what is not</b><p>The Android file is a test build, and the roadmap still lists real-world testing with more banks and wallets. On iPhone a website cannot read notifications by itself, so Aturan uses the app-notification automation in the Shortcuts app (iOS 27 or later). The screenshots use invented demo data.</p></div>
+  </div>
+  <aside class="side">
+    <h2>Built with</h2>
+    <div class="stack"><span class="tech">Next.js 16</span><span class="tech">React 19</span><span class="tech">TypeScript</span><span class="tech">Tailwind CSS 4</span><span class="tech">Supabase</span><span class="tech">Vercel</span><span class="tech">PWA</span><span class="tech">Vitest</span><span class="tech">Playwright</span></div>
+    <h2>Links</h2>
+    <ul class="lk">
+      <li><a href="https://aturan.vercel.app" target="_blank" rel="noopener">Open the app</a></li>
+      <li><a href="https://github.com/YutFi/Aturan/releases/download/android-v1.0.0/aturan-autotrack-v1.0.0-test.apk" target="_blank" rel="noopener">Android test build (APK)</a></li>
+      <li><a href="https://github.com/YutFi/Aturan" target="_blank" rel="noopener">Source code</a></li>
+    </ul>
+  </aside>
+</div>
+</section>
+<section class="gal-s"><div class="wrap"><h2 class="sec">Snapshots</h2><div class="gal phones"><figure><div class="imgw"><img loading="lazy" src="../assets/projects/aturan-dashboard-dark.webp" width="393" height="659" alt="Dashboard in night mode."></div><figcaption>Dashboard in night mode.</figcaption></figure><figure><div class="imgw"><img loading="lazy" src="../assets/projects/aturan-analytics-dark.webp" width="393" height="659" alt="Analytics in night mode."></div><figcaption>Analytics in night mode.</figcaption></figure><figure><div class="imgw"><img loading="lazy" src="../assets/projects/aturan-budgets-dark.webp" width="393" height="659" alt="Budgets in night mode."></div><figcaption>Budgets in night mode.</figcaption></figure><figure><div class="imgw"><img loading="lazy" src="../assets/projects/aturan-autotrack-dark.webp" width="393" height="659" alt="AutoTrack setup in night mode."></div><figcaption>AutoTrack setup in night mode.</figcaption></figure><figure><div class="imgw"><img loading="lazy" src="../assets/projects/aturan-archive-dark.webp" width="393" height="659" alt="Monthly archive in night mode."></div><figcaption>Monthly archive in night mode.</figcaption></figure><figure><div class="imgw"><img loading="lazy" src="../assets/projects/aturan-dashboard-light.webp" width="393" height="659" alt="Dashboard in day mode."></div><figcaption>Dashboard in day mode.</figcaption></figure></div></div></section>
+<section class="pager"><div class="wrap pager-in">
+  <a class="pg" href="minigames.html"><span>Previous</span><b>Yutfi MiniGames</b></a>
+  <a class="pg mid" href="./"><span>All projects</span><b>GitHub projects</b></a>
+  <a class="pg r" href="equitylens.html"><span>Next</span><b>EquityLens</b></a>
+</div></section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <p>&copy; <span id="yr">2026</span> Ariff Lutfi Bin Shahrim</p>
+    <p><a href="../">Back to portfolio</a> &middot; <a href="https://github.com/YutFi" target="_blank" rel="noopener">github.com/YutFi</a></p>
+  </div>
+</footer>
+<script src="projects.js" defer></script>
+</body>
+</html>

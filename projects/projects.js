@@ -73,6 +73,7 @@
         c.hidden = !ok;
         if(ok){ c.classList.add('in'); c.style.setProperty('--d', (n * 70) + 'ms'); c.style.animation = 'none'; void c.offsetWidth; c.style.animation = ''; n++; }
       });
+      $('.cat-sec').forEach(function(sec){ sec.hidden = !$('.pc', sec).some(function(c){ return !c.hidden; }); });
       if(hc) hc.textContent = 'Showing ' + n + ' of ' + cards.length;
     });
   });

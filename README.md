@@ -12,7 +12,7 @@
 <br />
 
 [![Live site](https://img.shields.io/badge/Open-yutfi.github.io-7c83ff?style=for-the-badge&logo=googlechrome&logoColor=white)](https://yutfi.github.io)
-[![Projects](https://img.shields.io/badge/GitHub_projects-9-c6f45a?style=for-the-badge&logo=github&logoColor=0b0d1a)](https://yutfi.github.io/projects/)
+[![Projects](https://img.shields.io/badge/GitHub_projects-11-c6f45a?style=for-the-badge&logo=github&logoColor=0b0d1a)](https://yutfi.github.io/projects/)
 [![No build](https://img.shields.io/badge/No_build_step-ff6b6b?style=for-the-badge)](#how-it-works)
 
 ![HTML5](https://img.shields.io/badge/HTML5-e34f26?style=flat-square&logo=html5&logoColor=white)
@@ -37,12 +37,12 @@ The site is one hand-written HTML file. There is no framework, no build step and
 | 🧰 **Toolkit** | A filterable skills table, with a live `SELECT * FROM toolkit WHERE ...` line that updates as you pick a category. |
 | 🤝 **Beyond coursework** | Committee and organising roles, with certificates and event videos. |
 | 🎓 **Education and certifications** | UiTM, KMNS matriculation, and certificates (Simplilearn, Oracle Academy, UiTM workshop). |
-| 💻 **GitHub projects** | A section on the home page shows all 9 software projects as banner tiles with a platform filter (Web, Android, Windows, Games). A hub at `projects/` and one page per project (`projects/<name>.html`) add real screenshots, what it does, what it is built with, its status and links. |
+| 💻 **GitHub projects** | A section on the home page shows all 11 software projects as banner tiles, sorted into four categories (Money and commerce, Malaysia, Media and entertainment, Games) with a category filter. A hub at `projects/` and one page per project (`projects/<name>.html`) add real screenshots, what it does, what it is built with, its status and links. |
 | ✉️ **Contact** | Email (tap to copy), LinkedIn, GitHub, resume download. |
 
 ### Projects featured
 
-- **Collins Aerospace Malaysia** — eight Power BI dashboards and Excel VBA tools built during industrial training in Operations Automation & Analytics (Sep–Dec 2026): Spare Parts Analytics, Skill Matrix, Shipment Report Generator, Master Data Generator, Operations Cell Board Macros, A380 Kit Tracker, Short Shipment Tracker and the Valve & ACM shopfloor layout. Each shows its status and a before and now line, and a flow diagram shows how the tools connect. Status and dates follow the [YutfiWorkspace](https://yutfi.github.io/YutfiWorkspace/) project log. These are internal tools, so no screenshots or data are shown.
+- **Collins Aerospace Malaysia** — eight Power BI dashboards and Excel VBA tools built during industrial training in Operations Automation & Analytics (Sep–Dec 2026): Spare Parts Analytics, Skill Matrix, Shipment Report Generator, Master Data Generator, Operations Cell Board Macros, A380 Kit Tracker, Short Shipment Tracker and the Valve & ACM shopfloor layout. Each shows its status and a before and now line. Status and dates follow the [YutfiWorkspace](https://yutfi.github.io/YutfiWorkspace/) project log. These are internal tools, so no screenshots or data are shown.
 - **HiveWatch** — a Power BI dashboard on stingless-bee (Kelulut) colony health for the UiTM Dungun apiary, built from 22,000+ IoT sensor records plus rainfall and harvest data.
 - **Government Expenditure Analytics (INFRA)** — a three-page Power BI dashboard on Development and Operating expenditure datasets.
 - **CareTrack** — a hospital queuing system concept; I was the UI/UX designer on the team.
