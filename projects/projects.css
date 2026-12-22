@@ -232,3 +232,13 @@ footer{background:var(--void);padding:40px 0 calc(44px + var(--safe-b));border-t
 }
 
 .gal figure.tall{max-width:300px}
+
+/* categories + bigger banners */
+.pgridc{grid-template-columns:repeat(auto-fill,minmax(min(100%,470px),1fr))}
+h2.sec em{font-style:normal;margin-left:8px;color:var(--peri-soft)}
+.sec-d{margin:-8px 0 20px;color:var(--haze);font-size:.95rem}
+.cat-sec[hidden]{display:none}
+.cat-sec + .cat-sec h2.sec{margin-top:56px}
+.gal.phones{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),220px));justify-content:start}
+.gal figure.tall{max-width:none}
+.gal.phones figure{max-width:none}

@@ -417,20 +417,6 @@ footer{background:var(--void);padding:44px 0 calc(48px + var(--safe-b));border-t
 .proj .bn.nw b{color:#1C8A5E}
 .proj::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(124,127,255,.14),transparent 62%)}
 .proj:hover::after{opacity:1}
-.flow-h{display:flex;align-items:center;gap:16px;margin:46px 0 18px;font-family:"JetBrains Mono",monospace;font-size:var(--fs-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
-.flow-h i{flex:1;height:1px;background:var(--edge-lt)}
-.flows{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.flow:last-child:nth-child(odd){grid-column:1 / -1}
-.flow{padding:16px 18px 18px;border-radius:14px;background:var(--wash);border:1px solid var(--edge-lt);transition:background .3s,border-color .3s,box-shadow .3s}
-.flow:hover{background:#fff;border-color:rgba(124,127,255,.5);box-shadow:0 20px 38px -28px rgba(14,20,36,.45)}
-.fl-t{margin:0 0 12px;font-family:"JetBrains Mono",monospace;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:#4E51D2}
-.fl-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 0}
-.fl-n{font-size:.8rem;line-height:1.25;padding:7px 11px;border-radius:8px;border:1px dashed rgba(14,20,36,.24);background:#fff;color:var(--ink-soft)}
-.fl-n.is-tool{border:1px solid rgba(124,127,255,.55);background:rgba(124,127,255,.12);color:#3A3DBF;font-weight:600}
-.fl-ar{position:relative;flex:0 0 auto;width:30px;height:2px;margin:0 3px;border-radius:2px;background:rgba(124,127,255,.28);overflow:hidden}
-.fl-ar i{position:absolute;top:0;left:0;width:12px;height:100%;background:linear-gradient(90deg,transparent,var(--peri),var(--coral));animation:flowDot 1.8s linear infinite}
-.flow:nth-child(even) .fl-ar i{animation-delay:-.7s}
-@keyframes flowDot{from{transform:translateX(-14px)}to{transform:translateX(32px)}}
 
 /* ══════════ github showcase ══════════ */
 #github{overflow:hidden}
@@ -453,6 +439,8 @@ footer{background:var(--void);padding:44px 0 calc(48px + var(--safe-b));border-t
 .gh-img::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 55%,rgba(21,29,49,.85))}
 .gh-sheen{position:absolute;inset:0;z-index:1;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.2) 50%,transparent 65%);transform:translateX(-130%)}
 .gh:hover .gh-sheen{animation:shine 1s var(--e) forwards}
+.gh-cat{margin:0 0 10px;font-family:"JetBrains Mono",monospace;font-size:.6rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--coral);display:flex;align-items:center;gap:8px}
+.gh-cat::before{content:"";width:16px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--peri),var(--coral))}
 .gh-no{position:absolute;right:12px;bottom:10px;z-index:2;font-family:"JetBrains Mono",monospace;font-size:.68rem;letter-spacing:.18em;color:#fff;padding:5px 9px;border-radius:7px;background:rgba(8,11,20,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .gh-b{display:flex;flex-direction:column;flex:1;padding:18px 22px 22px}
 .gh-top{display:flex;justify-content:space-between;align-items:center;gap:8px 10px;flex-wrap:wrap;margin-bottom:10px}
@@ -479,7 +467,6 @@ footer{background:var(--void);padding:44px 0 calc(48px + var(--safe-b));border-t
   .cstats{grid-template-columns:repeat(2,1fr)}
   .cs:nth-child(2){border-right:0}
   .cs:nth-child(-n+2){border-bottom:1px solid var(--edge-lt)}
-  .flows{grid-template-columns:1fr}
 }
 @media (max-width:600px){
   .gh-grid{grid-template-columns:1fr}
@@ -488,7 +475,7 @@ footer{background:var(--void);padding:44px 0 calc(48px + var(--safe-b));border-t
 }
 @media (hover:none){.gh{transform:none !important}}
 @media (prefers-reduced-motion:reduce){
-  .fl-ar i,.gh-glow{animation:none}
+  .gh-glow{animation:none}
   .rv.in .tech{animation:none}
   .gh{transform:none !important}
   .gh:hover .gh-img img,.gh:hover .gh-sheen{transform:none;animation:none}
@@ -775,16 +762,7 @@ footer{background:var(--void);padding:44px 0 calc(48px + var(--safe-b));border-t
           </div>
         </div>
 
-        <div class="flow-h"><span>How the tools connect</span><i></i></div>
-        <div class="flows" data-stagger>
-          <div class="flow stg"><p class="fl-t">Daily reporting</p><div class="fl-row"><span class="fl-n">Daily SAP exports</span><span class="fl-ar" aria-hidden="true"><i></i></span><span class="fl-n is-tool">Shipment Report Generator</span><span class="fl-ar" aria-hidden="true"><i></i></span><span class="fl-n">Daily shipment report</span></div></div>
-          <div class="flow stg"><p class="fl-t">Master data to kit tracking</p><div class="fl-row"><span class="fl-n">Daily source files</span><span class="fl-ar" aria-hidden="true"><i></i></span><span class="fl-n is-tool">Master Data Generator</span><span class="fl-ar" aria-hidden="true"><i></i></span><span class="fl-n is-tool">A380 Kit Tracker</span></div></div>
-          <div class="flow stg"><p class="fl-t">Spare-part shortages</p><div class="fl-row"><span class="fl-n">Daily SAP MRP exports</span><span class="fl-ar" aria-hidden="true"><i></i></span><span class="fl-n is-tool">Spare Parts Analytics</span><span class="fl-ar" aria-hidden="true"><i></i></span><span class="fl-n">Procurement dashboard</span></div></div>
-          <div class="flow stg"><p class="fl-t">People and shopfloor</p><div class="fl-row"><span class="fl-n">Skill scores</span><span class="fl-ar" aria-hidden="true"><i></i></span><span class="fl-n is-tool">Skill Matrix</span><span class="fl-ar" aria-hidden="true"><i></i></span><span class="fl-n is-tool">Operations Cell Board</span><span class="fl-ar" aria-hidden="true"><i></i></span><span class="fl-n">HEX, ACM and Valve TVs</span></div></div>
-          <div class="flow stg"><p class="fl-t">Shipment shortages</p><div class="fl-row"><span class="fl-n">Short-shipment data</span><span class="fl-ar" aria-hidden="true"><i></i></span><span class="fl-n is-tool">Short Shipment Tracker</span><span class="fl-ar" aria-hidden="true"><i></i></span><span class="fl-n">One-page PDF report</span></div></div>
-        </div>
-
-        <div class="shots shots-1">
+<div class="shots shots-1">
           <figure class="shot"><button type="button" aria-label="Enlarge image"><img loading="lazy" src="https://drive.google.com/thumbnail?id=1SFJhO-urgU0gG_ntWcgLvs2jf1blz898&amp;sz=w1600" alt="Industrial training at Collins Aerospace Malaysia"></button><figcaption>Industrial training at Collins Aerospace Malaysia, 2026.</figcaption></figure>
         </div>
 
@@ -877,98 +855,127 @@ footer{background:var(--void);padding:44px 0 calc(48px + var(--safe-b));border-t
 <section class="band band-void" id="github">
   <div class="gh-glow" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="head rv"><h2 data-split>GitHub projects</h2><span class="line"></span><span class="meta">9 projects · github.com/YutFi</span></div>
-    <p class="gh-lead rv">Outside coursework and training I build software of my own: web apps, an Android app and a Windows app. Each tile opens a page with what it does, what it is built with, screenshots, and what is not finished yet.</p>
+    <div class="head rv"><h2 data-split>GitHub projects</h2><span class="line"></span><span class="meta">11 projects · github.com/YutFi</span></div>
+    <p class="gh-lead rv">Outside coursework and training I build software of my own: web apps, Android apps and a Windows app, sorted into four categories. Each tile opens a page with what it does, what it is built with, screenshots, and what is not finished yet.</p>
     <div class="gh-bar rv">
-      <div class="gh-filters" role="group" aria-label="Filter projects by platform">
+      <div class="gh-filters" role="group" aria-label="Filter projects by category">
         <button class="ghbtn" type="button" data-f="all" aria-pressed="true">All</button>
-        <button class="ghbtn" type="button" data-f="web" aria-pressed="false">Web</button>
-        <button class="ghbtn" type="button" data-f="android" aria-pressed="false">Android</button>
-        <button class="ghbtn" type="button" data-f="windows" aria-pressed="false">Windows</button>
+        <button class="ghbtn" type="button" data-f="money" aria-pressed="false">Money and commerce</button>
+        <button class="ghbtn" type="button" data-f="malaysia" aria-pressed="false">Malaysia</button>
+        <button class="ghbtn" type="button" data-f="media" aria-pressed="false">Media and entertainment</button>
         <button class="ghbtn" type="button" data-f="games" aria-pressed="false">Games</button>
       </div>
-      <p class="gh-count" id="ghCount" aria-live="polite">Showing 9 of 9</p>
+      <p class="gh-count" id="ghCount" aria-live="polite">Showing 11 of 11</p>
     </div>
     <div class="gh-grid" id="ghGrid" data-stagger>
-      <a class="gh stg" data-cat="web" data-tilt data-beam href="projects/equitylens.html">
-        <div class="gh-img"><img loading="lazy" src="assets/projects/equitylens.webp" width="1400" height="569" alt="EquityLens screens: stock research tools for Bursa Malaysia"><span class="gh-sheen" aria-hidden="true"></span><span class="gh-no">01</span></div>
+      <a class="gh stg" data-cat="money" data-tilt data-beam href="projects/aturan.html">
+        <div class="gh-img"><img loading="lazy" src="assets/projects/aturan.webp" width="1400" height="569" alt="Aturan screens: the dashboard and analytics on two phones"><span class="gh-sheen" aria-hidden="true"></span><span class="gh-no">01</span></div>
         <div class="gh-b">
+          <p class="gh-cat">Money</p>
+          <div class="gh-top"><p class="via">Web app (PWA) + Android · Personal finance</p><span class="gst">Live · Android test build</span></div>
+          <h3>Aturan</h3>
+          <p class="d">A private, mobile-first expense tracker for Malaysia. Payment notifications from bank and wallet apps become tidy spending automatically.</p>
+          <div class="gh-foot"><div class="gh-tech"><span>Next.js 16</span><span>TypeScript</span></div><span class="gh-go">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
+        </div>
+      </a>
+      <a class="gh stg" data-cat="money" data-tilt data-beam href="projects/equitylens.html">
+        <div class="gh-img"><img loading="lazy" src="assets/projects/equitylens.webp" width="1400" height="569" alt="EquityLens screens: stock research tools for Bursa Malaysia"><span class="gh-sheen" aria-hidden="true"></span><span class="gh-no">02</span></div>
+        <div class="gh-b">
+          <p class="gh-cat">Money</p>
           <div class="gh-top"><p class="via">Web app · Finance</p><span class="gst">Version 0.3.0</span></div>
           <h3>EquityLens</h3>
           <p class="d">A free stock research and learning tool for Bursa Malaysia that runs fully in the browser, with no account, backend or paid data feed.</p>
           <div class="gh-foot"><div class="gh-tech"><span>React</span><span>TypeScript</span></div><span class="gh-go">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
         </div>
       </a>
-      <a class="gh stg" data-cat="web" data-tilt data-beam href="projects/arah.html">
-        <div class="gh-img"><img loading="lazy" src="assets/projects/arah.webp" width="1400" height="569" alt="Arah screens: map, route and turn-by-turn directions"><span class="gh-sheen" aria-hidden="true"></span><span class="gh-no">02</span></div>
+      <a class="gh stg" data-cat="money" data-tilt data-beam href="projects/ebill.html">
+        <div class="gh-img"><img loading="lazy" src="assets/projects/ebill.webp" width="1400" height="569" alt="E-Bill Estimator screens: calculator, history and dark mode"><span class="gh-sheen" aria-hidden="true"></span><span class="gh-no">03</span></div>
         <div class="gh-b">
-          <div class="gh-top"><p class="via">Web app (PWA) · Navigation</p><span class="gst">Early preview</span></div>
-          <h3>Arah</h3>
-          <p class="d">A privacy-first navigation app for Malaysia that runs in the phone browser and can be installed as a PWA. No accounts and no saved trips.</p>
-          <div class="gh-foot"><div class="gh-tech"><span>TypeScript</span><span>React</span></div><span class="gh-go">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
-        </div>
-      </a>
-      <a class="gh stg" data-cat="web" data-tilt data-beam href="projects/opensong.html">
-        <div class="gh-img"><img loading="lazy" src="assets/projects/opensong.webp" width="1400" height="569" alt="OpenSong screens: player and discovery pages"><span class="gh-sheen" aria-hidden="true"></span><span class="gh-no">03</span></div>
-        <div class="gh-b">
-          <div class="gh-top"><p class="via">Web app (PWA) · Music</p><span class="gst">Early software</span></div>
-          <h3>OpenSong</h3>
-          <p class="d">A browser music player and discovery app for music that is legal to stream (Creative Commons and public domain), plus your own audio files.</p>
-          <div class="gh-foot"><div class="gh-tech"><span>React</span><span>TypeScript</span></div><span class="gh-go">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
-        </div>
-      </a>
-      <a class="gh stg" data-cat="windows" data-tilt data-beam href="projects/my-smart-tv.html">
-        <div class="gh-img"><img loading="lazy" src="assets/projects/my-smart-tv.webp" width="1400" height="569" alt="MY SMART TV screens: the TV home and remote views"><span class="gh-sheen" aria-hidden="true"></span><span class="gh-no">04</span></div>
-        <div class="gh-b">
-          <div class="gh-top"><p class="via">Windows app · Media</p><span class="gst">Unsigned installer</span></div>
-          <h3>MY SMART TV</h3>
-          <p class="d">A Windows app that turns a PC connected to a television into a smart-TV box, controlled from the sofa.</p>
-          <div class="gh-foot"><div class="gh-tech"><span>Electron</span><span>React</span></div><span class="gh-go">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
-        </div>
-      </a>
-      <a class="gh stg" data-cat="web games" data-tilt data-beam href="projects/lifeverse.html">
-        <div class="gh-img"><img loading="lazy" src="assets/projects/lifeverse.webp" width="1400" height="569" alt="LifeVerse screens: the life-simulation game"><span class="gh-sheen" aria-hidden="true"></span><span class="gh-no">05</span></div>
-        <div class="gh-b">
-          <div class="gh-top"><p class="via">Web game (PWA)</p><span class="gst">Playable</span></div>
-          <h3>LifeVerse</h3>
-          <p class="d">A complete life-simulation game in the browser: be born, study, work, marry, build or lose a fortune, and continue as your children.</p>
-          <div class="gh-foot"><div class="gh-tech"><span>React 19</span><span>TypeScript (strict)</span></div><span class="gh-go">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
-        </div>
-      </a>
-      <a class="gh stg" data-cat="android" data-tilt data-beam href="projects/disasterzone.html">
-        <div class="gh-img"><img loading="lazy" src="assets/projects/disasterzone.webp" width="1400" height="569" alt="DisasterZone screens: the web guide for the Android app"><span class="gh-sheen" aria-hidden="true"></span><span class="gh-no">06</span></div>
-        <div class="gh-b">
-          <div class="gh-top"><p class="via">Android app · Community safety</p><span class="gst">Android only</span></div>
-          <h3>DisasterZone</h3>
-          <p class="d">A community disaster-awareness app for Malaysia. People photograph and report incidents, and the app warns you when you are near a danger zone.</p>
+          <p class="gh-cat">Money</p>
+          <div class="gh-top"><p class="via">Android app + web</p><span class="gst">Estimate only</span></div>
+          <h3>E-Bill Estimator</h3>
+          <p class="d">Estimates a monthly electricity bill from the kWh you used, applies a rebate, and keeps a history of past bills.</p>
           <div class="gh-foot"><div class="gh-tech"><span>Java</span><span>Android</span></div><span class="gh-go">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
         </div>
       </a>
-      <a class="gh stg" data-cat="web games" data-tilt data-beam href="projects/minigames.html">
-        <div class="gh-img"><img loading="lazy" src="assets/projects/minigames.webp" width="1400" height="569" alt="Yutfi MiniGames screens: the two browser games"><span class="gh-sheen" aria-hidden="true"></span><span class="gh-no">07</span></div>
+      <a class="gh stg" data-cat="money" data-tilt data-beam href="projects/oneshotbid.html">
+        <div class="gh-img"><img loading="lazy" src="assets/projects/oneshotbid.webp" width="1400" height="569" alt="OneShotBid screens: auctions list and mobile view"><span class="gh-sheen" aria-hidden="true"></span><span class="gh-no">04</span></div>
         <div class="gh-b">
-          <div class="gh-top"><p class="via">Browser games</p><span class="gst">Playable</span></div>
-          <h3>Yutfi MiniGames</h3>
-          <p class="d">Two browser games with no build step: a dungeon-themed Snakes &amp; Ladders and a four-player fantasy party game.</p>
-          <div class="gh-foot"><div class="gh-tech"><span>HTML</span><span>JavaScript</span></div><span class="gh-go">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
-        </div>
-      </a>
-      <a class="gh stg" data-cat="web" data-tilt data-beam href="projects/oneshotbid.html">
-        <div class="gh-img"><img loading="lazy" src="assets/projects/oneshotbid.webp" width="1400" height="569" alt="OneShotBid screens: auctions list and mobile view"><span class="gh-sheen" aria-hidden="true"></span><span class="gh-no">08</span></div>
-        <div class="gh-b">
+          <p class="gh-cat">Money</p>
           <div class="gh-top"><p class="via">Web app · Java EE</p><span class="gst">Demo has no real payments</span></div>
           <h3>OneShotBid</h3>
           <p class="d">An online auction platform. Sellers list items with a start price and a time window, and the highest bidder wins when time runs out.</p>
           <div class="gh-foot"><div class="gh-tech"><span>Java EE 10</span><span>JSP</span></div><span class="gh-go">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
         </div>
       </a>
-      <a class="gh stg" data-cat="android web" data-tilt data-beam href="projects/ebill.html">
-        <div class="gh-img"><img loading="lazy" src="assets/projects/ebill.webp" width="1400" height="569" alt="E-Bill Estimator screens: calculator, history and dark mode"><span class="gh-sheen" aria-hidden="true"></span><span class="gh-no">09</span></div>
+      <a class="gh stg" data-cat="malaysia" data-tilt data-beam href="projects/rakyatlens.html">
+        <div class="gh-img"><img loading="lazy" src="assets/projects/rakyatlens.webp" width="1400" height="569" alt="RakyatLens screens: the Grocery and Home screens on two phones"><span class="gh-sheen" aria-hidden="true"></span><span class="gh-no">05</span></div>
         <div class="gh-b">
-          <div class="gh-top"><p class="via">Android app + web</p><span class="gst">Estimate only</span></div>
-          <h3>E-Bill Estimator</h3>
-          <p class="d">Estimates a monthly electricity bill from the kWh you used, applies a rebate, and keeps a history of past bills.</p>
+          <p class="gh-cat">Malaysia</p>
+          <div class="gh-top"><p class="via">Web app (PWA) · Malaysia public data</p><span class="gst">Live app</span></div>
+          <h3>RakyatLens</h3>
+          <p class="d">Plain answers from Malaysia's public data: petrol, groceries, weather and flood warnings, in English and Bahasa Melayu. No account.</p>
+          <div class="gh-foot"><div class="gh-tech"><span>JavaScript</span><span>Cloudflare Workers</span></div><span class="gh-go">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
+        </div>
+      </a>
+      <a class="gh stg" data-cat="malaysia" data-tilt data-beam href="projects/arah.html">
+        <div class="gh-img"><img loading="lazy" src="assets/projects/arah.webp" width="1400" height="569" alt="Arah screens: map, route and turn-by-turn directions"><span class="gh-sheen" aria-hidden="true"></span><span class="gh-no">06</span></div>
+        <div class="gh-b">
+          <p class="gh-cat">Malaysia</p>
+          <div class="gh-top"><p class="via">Web app (PWA) · Navigation</p><span class="gst">Early preview</span></div>
+          <h3>Arah</h3>
+          <p class="d">A privacy-first navigation app for Malaysia that runs in the phone browser and can be installed as a PWA. No accounts and no saved trips.</p>
+          <div class="gh-foot"><div class="gh-tech"><span>TypeScript</span><span>React</span></div><span class="gh-go">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
+        </div>
+      </a>
+      <a class="gh stg" data-cat="malaysia" data-tilt data-beam href="projects/disasterzone.html">
+        <div class="gh-img"><img loading="lazy" src="assets/projects/disasterzone.webp" width="1400" height="569" alt="DisasterZone screens: the web guide for the Android app"><span class="gh-sheen" aria-hidden="true"></span><span class="gh-no">07</span></div>
+        <div class="gh-b">
+          <p class="gh-cat">Malaysia</p>
+          <div class="gh-top"><p class="via">Android app · Community safety</p><span class="gst">Android only</span></div>
+          <h3>DisasterZone</h3>
+          <p class="d">A community disaster-awareness app for Malaysia. People photograph and report incidents, and the app warns you when you are near a danger zone.</p>
           <div class="gh-foot"><div class="gh-tech"><span>Java</span><span>Android</span></div><span class="gh-go">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
+        </div>
+      </a>
+      <a class="gh stg" data-cat="media" data-tilt data-beam href="projects/opensong.html">
+        <div class="gh-img"><img loading="lazy" src="assets/projects/opensong.webp" width="1400" height="569" alt="OpenSong screens: player and discovery pages"><span class="gh-sheen" aria-hidden="true"></span><span class="gh-no">08</span></div>
+        <div class="gh-b">
+          <p class="gh-cat">Media</p>
+          <div class="gh-top"><p class="via">Web app (PWA) · Music</p><span class="gst">Early software</span></div>
+          <h3>OpenSong</h3>
+          <p class="d">A browser music player and discovery app for music that is legal to stream (Creative Commons and public domain), plus your own audio files.</p>
+          <div class="gh-foot"><div class="gh-tech"><span>React</span><span>TypeScript</span></div><span class="gh-go">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
+        </div>
+      </a>
+      <a class="gh stg" data-cat="media" data-tilt data-beam href="projects/my-smart-tv.html">
+        <div class="gh-img"><img loading="lazy" src="assets/projects/my-smart-tv.webp" width="1400" height="569" alt="MY SMART TV screens: the TV home and remote views"><span class="gh-sheen" aria-hidden="true"></span><span class="gh-no">09</span></div>
+        <div class="gh-b">
+          <p class="gh-cat">Media</p>
+          <div class="gh-top"><p class="via">Windows app · Media</p><span class="gst">Unsigned installer</span></div>
+          <h3>MY SMART TV</h3>
+          <p class="d">A Windows app that turns a PC connected to a television into a smart-TV box, controlled from the sofa.</p>
+          <div class="gh-foot"><div class="gh-tech"><span>Electron</span><span>React</span></div><span class="gh-go">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
+        </div>
+      </a>
+      <a class="gh stg" data-cat="games" data-tilt data-beam href="projects/lifeverse.html">
+        <div class="gh-img"><img loading="lazy" src="assets/projects/lifeverse.webp" width="1400" height="569" alt="LifeVerse screens: the life-simulation game"><span class="gh-sheen" aria-hidden="true"></span><span class="gh-no">10</span></div>
+        <div class="gh-b">
+          <p class="gh-cat">Games</p>
+          <div class="gh-top"><p class="via">Web game (PWA)</p><span class="gst">Playable</span></div>
+          <h3>LifeVerse</h3>
+          <p class="d">A complete life-simulation game in the browser: be born, study, work, marry, build or lose a fortune, and continue as your children.</p>
+          <div class="gh-foot"><div class="gh-tech"><span>React 19</span><span>TypeScript (strict)</span></div><span class="gh-go">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
+        </div>
+      </a>
+      <a class="gh stg" data-cat="games" data-tilt data-beam href="projects/minigames.html">
+        <div class="gh-img"><img loading="lazy" src="assets/projects/minigames.webp" width="1400" height="569" alt="Yutfi MiniGames screens: the two browser games"><span class="gh-sheen" aria-hidden="true"></span><span class="gh-no">11</span></div>
+        <div class="gh-b">
+          <p class="gh-cat">Games</p>
+          <div class="gh-top"><p class="via">Browser games</p><span class="gst">Playable</span></div>
+          <h3>Yutfi MiniGames</h3>
+          <p class="d">Two browser games with no build step: a dungeon-themed Snakes &amp; Ladders and a four-player fantasy party game.</p>
+          <div class="gh-foot"><div class="gh-tech"><span>HTML</span><span>JavaScript</span></div><span class="gh-go">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span></div>
         </div>
       </a>
     </div>
