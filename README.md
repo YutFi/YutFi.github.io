@@ -1,7 +1,7 @@
 
 <div align="center">
 
-<img src="assets/banner.png" alt="Ariff Lutfi, portfolio: the home page and the GitHub projects page of the site." width="100%" />
+<img src="assets/banner.png" alt="Ariff Lutfi, portfolio: the home page, the Collins Aerospace Malaysia work and the GitHub projects section of the site." width="100%" />
 
 <br />
 
@@ -33,16 +33,27 @@ The site is one hand-written HTML file. There is no framework, no build step and
 | | |
 | --- | --- |
 | 🏠 **Hero** | Name, one-line pitch, current status, links to resume and transcript. |
-| 📊 **Selected work** | Collins Aerospace Malaysia internship tools, the HiveWatch final-year project, the Government Expenditure (INFRA) dashboard, and CareTrack (Bronze Medal, iRISE 2025). |
+| 📊 **Selected work** | Collins Aerospace Malaysia internship (eight tools, each with a status, a start date and a before and now line, plus a count-up summary), the HiveWatch final-year project, the Government Expenditure (INFRA) dashboard, and CareTrack (Bronze Medal, iRISE 2025). |
 | 🧰 **Toolkit** | A filterable skills table, with a live `SELECT * FROM toolkit WHERE ...` line that updates as you pick a category. |
 | 🤝 **Beyond coursework** | Committee and organising roles, with certificates and event videos. |
 | 🎓 **Education and certifications** | UiTM, KMNS matriculation, and certificates (Simplilearn, Oracle Academy, UiTM workshop). |
-| 💻 **GitHub projects** | A section on the home page shows all 11 software projects as banner tiles, sorted into four categories (Money and commerce, Malaysia, Media and entertainment, Games) with a category filter. A hub at `projects/` and one page per project (`projects/<name>.html`) add real screenshots, what it does, what it is built with, its status and links. |
+| 💻 **GitHub projects** | A section on the home page shows all 11 software projects as banner tiles, sorted into four categories (see below) with a category filter. A hub at `projects/` groups them by category, and each project has its own page (`projects/<name>.html`) with real screenshots, what it does, what it is built with, its status and links. |
 | ✉️ **Contact** | Email (tap to copy), LinkedIn, GitHub, resume download. |
+
+### GitHub projects by category
+
+| Category | Projects |
+| --- | --- |
+| Money and commerce | Aturan, EquityLens, E-Bill Estimator, OneShotBid |
+| Malaysia: data, maps and safety | RakyatLens, Arah, DisasterZone |
+| Media and entertainment | OpenSong, My Smart TV |
+| Games | LifeVerse, Yutfi MiniGames |
+
+Banners and screenshots are real screens from each app (`assets/projects/`). Descriptions follow each repository's own README, including what is unfinished or untested.
 
 ### Projects featured
 
-- **Collins Aerospace Malaysia** — eight Power BI dashboards and Excel VBA tools built during industrial training in Operations Automation & Analytics (Sep–Dec 2026): Spare Parts Analytics, Skill Matrix, Shipment Report Generator, Master Data Generator, Operations Cell Board Macros, A380 Kit Tracker, Short Shipment Tracker and the Valve & ACM shopfloor layout. Each shows its status and a before and now line. Status and dates follow the [YutfiWorkspace](https://yutfi.github.io/YutfiWorkspace/) project log. These are internal tools, so no screenshots or data are shown.
+- **Collins Aerospace Malaysia** — eight Power BI, Excel VBA and PowerPoint tools built during industrial training in Operations Automation & Analytics (Sep–Dec 2026): Spare Parts Analytics, Skill Matrix, Shipment Report Generator, Master Data Generator, Operations Cell Board Macros, A380 Kit Tracker, Short Shipment Tracker and the Valve & ACM shopfloor layout. Each shows its status and a before and now line. Status and dates follow the [YutfiWorkspace](https://yutfi.github.io/YutfiWorkspace/) project log. These are internal tools, so no screenshots or data are shown.
 - **HiveWatch** — a Power BI dashboard on stingless-bee (Kelulut) colony health for the UiTM Dungun apiary, built from 22,000+ IoT sensor records plus rainfall and harvest data.
 - **Government Expenditure Analytics (INFRA)** — a three-page Power BI dashboard on Development and Operating expenditure datasets.
 - **CareTrack** — a hospital queuing system concept; I was the UI/UX designer on the team.
@@ -68,6 +79,10 @@ flowchart LR
 - `<canvas>` for the hero animation (scattered points resolving into a trend line)
 - `IntersectionObserver` for scroll reveals, the scroll-spy nav and count-up numbers
 - Images, documents and event videos are hosted on Google Drive and embedded or linked from there
+
+## Motion
+
+Scroll reveals, staggered entrances, card tilt, button ripples, count-up numbers, a scroll progress bar, and a lightbox for project screenshots. The hero banner on each project page also tilts with the pointer. All of it is plain CSS and vanilla JavaScript.
 
 ## Accessibility and responsiveness
 
@@ -114,7 +129,7 @@ Everything lives in [`index.html`](./index.html). Each section has an `id`: `#wo
 │   ├── projects.css
 │   ├── projects.js   # reveals, tilt, filter, lightbox
 │   └── <name>.html
-├── assets/           # README banner
+├── assets/           # README banner (banner.png)
 │   └── projects/     # project banners and screenshots (webp)
 └── README.md
 ```
@@ -127,7 +142,7 @@ Use the contact section on the live site: https://yutfi.github.io/#contact
 
 <br />
 
-<sub>The banner shows the site's own home page and GitHub projects page.</sub>
+<sub>The banner shows real screens of the site: the home page, the Collins Aerospace Malaysia work and the GitHub projects section.</sub>
 
 <br />
 
