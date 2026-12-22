@@ -12,7 +12,7 @@
 <br />
 
 [![Live site](https://img.shields.io/badge/Open-yutfi.github.io-7c83ff?style=for-the-badge&logo=googlechrome&logoColor=white)](https://yutfi.github.io)
-[![Projects](https://img.shields.io/badge/GitHub_projects-11-c6f45a?style=for-the-badge&logo=github&logoColor=0b0d1a)](https://yutfi.github.io/projects/)
+[![Projects](https://img.shields.io/badge/GitHub_projects-12-c6f45a?style=for-the-badge&logo=github&logoColor=0b0d1a)](https://yutfi.github.io/projects/)
 [![No build](https://img.shields.io/badge/No_build_step-ff6b6b?style=for-the-badge)](#how-it-works)
 
 ![HTML5](https://img.shields.io/badge/HTML5-e34f26?style=flat-square&logo=html5&logoColor=white)
@@ -37,19 +37,21 @@ The site is one hand-written HTML file. There is no framework, no build step and
 | 🧰 **Toolkit** | A filterable skills table, with a live `SELECT * FROM toolkit WHERE ...` line that updates as you pick a category. |
 | 🤝 **Beyond coursework** | Committee and organising roles, with certificates and event videos. |
 | 🎓 **Education and certifications** | UiTM, KMNS matriculation, and certificates (Simplilearn, Oracle Academy, UiTM workshop). |
-| 💻 **GitHub projects** | A section on the home page shows all 11 software projects as banner tiles, sorted into four categories (see below) with a category filter. A hub at `projects/` groups them by category, and each project has its own page (`projects/<name>.html`) with real screenshots, what it does, what it is built with, its status and links. |
+| 💻 **GitHub projects** | A section on the home page shows all 12 projects as banner tiles, sorted into four categories (see below) with a category filter. A hub at `projects/` groups them by category, and each project has its own page (`projects/<name>.html`) with real screenshots, what it does, what it is built with, its status and links. |
 | ✉️ **Contact** | Email (tap to copy), LinkedIn, GitHub, resume download. |
 
 ### GitHub projects by category
 
 | Category | Projects |
 | --- | --- |
-| Money and commerce | Aturan, EquityLens, E-Bill Estimator, OneShotBid |
+| Money and commerce | Aturan, EquityLens, E-Bill Estimator, OneShotBid, ROH;SOTT |
 | Malaysia: data, maps and safety | RakyatLens, Arah, DisasterZone |
 | Media and entertainment | OpenSong, My Smart TV |
 | Games | LifeVerse, Yutfi MiniGames |
 
-Banners and screenshots are real screens from each app (`assets/projects/`). Descriptions follow each repository's own README, including what is unfinished or untested.
+ROH;SOTT is a website I built for a fashion label. The label, its photographs and its films belong to ROH;SOTT, and its project page says so.
+
+Banners and screenshots are real screens from each project (`assets/projects/`). Descriptions follow each repository's own README, including what is unfinished or untested.
 
 ### Projects featured
 
